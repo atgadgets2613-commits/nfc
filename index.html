@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasnim Shahid | Digital Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-image: url('file:///C:/Users/shahi/Downloads/theme%202.jpeg'); /* তোমার রিবন ব্যাকগ্রাউন্ড */
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            padding: 20px; color: white; position: relative; overflow: hidden;
+        }
+
+        /* ডার্ক ব্লার ওভারলে */
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); z-index: 0;
+        }
+
+        .container {
+            width: 100%; max-width: 380px; text-align: center; z-index: 1; position: relative;
+        }
+
+        /* --- প্রোফাইল অ্যানিমেশন --- */
+        .profile-img { 
+            width: 110px; height: 110px; border-radius: 50%; object-fit: cover; 
+            border: 2px solid rgba(255,255,255,0.2); margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite; /* প্রোফাইল ফ্লোটিং */
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .name { font-size: 24px; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.5px; }
+        
+        .status { 
+            font-size: 13px; color: #999; display: flex; align-items: center; 
+            justify-content: center; gap: 8px; margin-bottom: 35px; 
+        }
+        .status-dot { width: 8px; height: 8px; background-color: #444; border-radius: 50%; }
+
+        /* --- বাটন সেকশন ও অ্যানিমেশন --- */
+        .links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+
+        .link-card {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.0);
+            color: white; text-decoration: none; padding: 18px 25px;
+            border-radius: 20px; display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.3s ease;
+            animation: floatButtons 5s ease-in-out infinite; /* বাটন ফ্লোটিং */
+        }
+
+        /* একেক বাটন একেক সময়ে নড়বে */
+        .links a:nth-child(1) { animation-delay: 0s; }
+        .links a:nth-child(2) { animation-delay: 0.5s; }
+        .links a:nth-child(3) { animation-delay: 1s; }
+        .links a:nth-child(4) { animation-delay: 1.5s; }
+        .links a:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes floatButtons {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* ক্লিক করলে নিয়ন এফেক্ট (আগের মতোই) */
+        .fb:active, .fb:hover { background: rgba(24, 119, 242, 0.1); border-color: #1877F2; box-shadow: 0 0 20px rgba(24, 119, 242, 0.5); animation-play-state: paused; }
+        .insta:active, .insta:hover { background: rgba(225, 48, 108, 0.1); border-color: #E1306C; box-shadow: 0 0 20px rgba(225, 48, 108, 0.5); animation-play-state: paused; }
+        .wp:active, .wp:hover { background: rgba(37, 211, 102, 0.1); border-color: #25D366; box-shadow: 0 0 20px rgba(37, 211, 102, 0.5); animation-play-state: paused; }
+        .mail:active, .mail:hover { background: rgba(255, 77, 77, 0.1); border-color: #FF4D4D; box-shadow: 0 0 20px rgba(255, 77, 77, 0.5); animation-play-state: paused; }
+        .phone:active, .phone:hover { background: rgba(0, 255, 255, 0.1); border-color: #00FFFF; box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); animation-play-state: paused; }
+
+        .link-content { display: flex; align-items: center; gap: 20px; }
+        .icon-box { font-size: 22px; width: 30px; text-align: center; }
+
+        /* আইকন কালার */
+        .fa-facebook-f { color: #1877F2; } 
+        .fa-instagram { color: #E1306C; } 
+        .fa-whatsapp { color: #25D366; } 
+        .fa-envelope { color: #FF4D4D; } 
+        .fa-phone-alt { color: #00FFFF; }
+
+        .link-text { font-size: 16px; font-weight: 500; }
+        .arrow { color: rgba(255,255,255,0.1); font-size: 12px; }
+
+        /* Save Contact Button */
+        .save-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #fff; border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 40px; border-radius: 50px;
+            font-weight: 600; font-size: 14px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 10px;
+            transition: 0.3s;
+            animation: float 6s ease-in-out infinite; /* স্লো ফ্লোটিং */
+        }
+
+        .save-btn:active, .save-btn:hover { background: #fff; color: #000; box-shadow: 0 0 30px rgba(255,255,255,0.3); }
+
+        .footer { margin-top: 40px; font-size: 9px; color: #555; letter-spacing: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="file:///C:/Users/shahi/Downloads/T.jpeg" alt="Tasnim Shahid" class="profile-img">
+
+        <h1 class="name">Tasnim Shahid</h1>
+       <P><h4><i>DEAD</i></h4></P>
+        
+        <div class="status">
+            <span class="status-dot"></span>
+            <span>Invisible</span>
+        </div>
+
+        <div class="links">
+            <a href="https://www.facebook.com/share/1BLoNhdXFU/?mibextid=wwXIfr" class="link-card fb" target="_blank">
+                <div class="link-content">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <span class="link-text">Facebook</span>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="https://www.instagram.com/_sittingandsmiling_/" class="link-card insta" target="_blank">
+                <div class="link-content">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <span class="link-text">Instagram</span>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="https://wa.me/8801921348722" class="link-card wp" target="_blank">
+                <div class="link-content">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <span class="link-text">WhatsApp</span>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="mailto:tasnimshahid15@gmail.com" class="link-card mail">
+                <div class="link-content">
+                    <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                    <span class="link-text">Gmail</span>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="tel:+8801921348722" class="link-card phone">
+                <div class="link-content">
+                    <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                    <span class="link-text">Call Now</span>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+        </div>
+
+        <button class="save-btn" onclick="downloadVCard()">
+            <i class="fas fa-download"></i> Save Contact
+        </button>
+
+        <div class="footer">
+            <p>NFC DIGITAL IDENTITY</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadVCard() {
+            const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:Tasnim Shahid\nTEL;TYPE=CELL:+8801921348722\nEMAIL:tasnimshahid15@gmail.com\nEND:VCARD";
+            const blob = new Blob([vcard], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Tasnim_Shahid.vcf";
+            a.click();
+        }
+    </script>
+
+</body>
+</html>
